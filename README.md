@@ -4,9 +4,10 @@ Versión de TFIDFAcodsevec con una pantalla donde se marcan los síntomas de un 
 
 | Dato | Detalle |
 |---|---|
-| Trabajo de grado | Análisis comparativo de dos sistemas expertos enfocados en el diagnóstico clínico veterinario de enfermedades que se pueden observar en los caninos (ACSEDVEC) |
-| Autores | Carlos Andrés Cabrera Matabajoy, Christian David Noreña Valencia, Joshua David Triana Madrid |
-| Director | Carlos Andrés Delgado Saavedra |
+| Trabajo de grado | Análisis comparativo de dos sistemas expertos para el apoyo diagnóstico veterinario en los caninos (ACODSEVEC) |
+| Autores | Carlos Andrés Cabrera Matabajoy, Christian David Noreña Valencia |
+| Director | Joshua David Triana Madrid |
+| Codirector | Carlos Andrés Delgado Saavedra |
 | Universidad y programa | Universidad del Valle, sede Tuluá. Ingeniería de Sistemas |
 | Año | 2016 |
 | Repositorios del trabajo | [C02-Acodsevec](https://github.com/cardel-trabajos-de-grado/C02-Acodsevec): clasificador en Java con conteo de síntomas<br>[C02-TFIDFAcodsevec](https://github.com/cardel-trabajos-de-grado/C02-TFIDFAcodsevec): variante con pesos TF-IDF<br>[C02-TFIDFAcodsevecGUI](https://github.com/cardel-trabajos-de-grado/C02-TFIDFAcodsevecGUI): variante TF-IDF con pantalla de diagnóstico<br>[C02-RLMacodsevec](https://github.com/cardel-trabajos-de-grado/C02-RLMacodsevec): prototipo en Python con regresión lineal múltiple |
@@ -14,7 +15,7 @@ Versión de TFIDFAcodsevec con una pantalla donde se marcan los síntomas de un 
 
 ## De qué trata
 
-El trabajo compara dos sistemas expertos para el diagnóstico clínico veterinario en perros. La descripción general, con las enfermedades y los datos, está en [C02-Acodsevec](https://github.com/cardel-trabajos-de-grado/C02-Acodsevec).
+El trabajo compara una red neuronal y un clasificador de documentos para apoyar el diagnóstico veterinario en perros. La descripción general, con las enfermedades, los datos y los resultados, está en [C02-Acodsevec](https://github.com/cardel-trabajos-de-grado/C02-Acodsevec).
 
 Esta es la última de las tres aplicaciones en Java. Usa el clasificador TF-IDF de [C02-TFIDFAcodsevec](https://github.com/cardel-trabajos-de-grado/C02-TFIDFAcodsevec) y agrega la consulta de casos nuevos. En el código, la función que la atiende se presenta como la prueba con el veterinario experto.
 
@@ -52,11 +53,15 @@ ant run
 
 Antes de diagnosticar hay que entrenar, porque la consulta usa la matriz que produce el entrenamiento.
 
+## Resultados
+
+El documento del trabajo (sección 6.3) compara el clasificador TF-IDF con el diagnóstico de un veterinario en nueve casos de una clínica de Tuluá. Coincidieron seis, el 66,67 %. Dos de los casos eran de enfermedades que el sistema no conocía, *Staphylococcus* y ataxia, y el clasificador les asignó otra.
+
 ## Limitaciones
 
 - El sistema siempre propone una sola enfermedad entre las once que conoce, sin un umbral mínimo de similitud.
 - Las historias clínicas y los síntomas están escritos en el código.
-- El repositorio no guarda cifras de precisión y no hay pruebas automáticas.
+- El repositorio no guarda los reportes de las pruebas y no hay pruebas automáticas.
 
 ## Licencia
 
